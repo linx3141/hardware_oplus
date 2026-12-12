@@ -69,6 +69,10 @@ class KeyHandler(private val context: Context) : DeviceKeyHandler {
         )
     }
 
+    override fun onPocketStateChanged(inPocket: Boolean) {
+        // Required by the A17 DeviceKeyHandler interface; no pocket handling needed here.
+    }
+
     override fun handleKeyEvent(event: KeyEvent): KeyEvent? {
         if (event.action != KeyEvent.ACTION_DOWN) {
             return event

@@ -31,6 +31,8 @@ cc_library_headers {
 
 cc_binary {
     name: "vendor.lineage.livedisplay-service.oplus",
+    // YAAP does not ship the vendor.lineage.livedisplay AIDL interface.
+    enabled: false,
     init_rc: ["vendor.lineage.livedisplay-service.oplus.rc"],
     vintf_fragments: select(soong_config_variable("OPLUS_LINEAGE_LIVEDISPLAY_HAL", "ENABLE_AB"), {
         true: ["vendor.lineage.livedisplay-service.oplus-ab.xml"],

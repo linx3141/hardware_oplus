@@ -5,6 +5,8 @@
 
 cc_binary {
     name: "vendor.lineage.touch-service.oplus",
+    // YAAP does not ship the vendor.lineage.touch AIDL interface.
+    enabled: false,
     init_rc: ["vendor.lineage.touch-service.oplus.rc"],
     vintf_fragments: select(soong_config_variable("OPLUS_LINEAGE_TOUCH_HAL", "ENABLE_GM"), {
         true: ["vendor.lineage.touch-service.oplus-gm.xml"],
